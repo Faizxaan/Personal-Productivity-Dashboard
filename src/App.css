@@ -1,0 +1,268 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  text-align: center;
+  padding: 2rem 1rem 1.5rem;
+  background: rgba(0, 0, 0, 0.3);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.app-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2.25rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.app-subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.dashboard-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: 180px;
+  gap: 1.25rem;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Optimized grid layout - better proportions and hierarchy */
+.grid-item.todo {
+  grid-column: span 4;
+  grid-row: span 3;
+}
+
+.grid-item.timer {
+  grid-column: span 4;
+  grid-row: span 3;
+}
+
+.grid-item.notes {
+  grid-column: span 4;
+  grid-row: span 3;
+}
+
+.grid-item.daily-goals {
+  grid-column: span 8;
+  grid-row: span 2;
+}
+
+.grid-item.bookmarks {
+  grid-column: span 4;
+  grid-row: span 2;
+}
+
+/* Glass card styling - dramatically improved contrast and depth */
+.glass-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0.12)
+  );
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-radius: 20px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.5),
+    0 2px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  padding: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  position: relative;
+  height: 100%;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Fallback for browsers without backdrop-filter support */
+@supports not (backdrop-filter: blur(20px)) and not (-webkit-backdrop-filter: blur(20px)) {
+  .glass-card {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.28),
+      rgba(255, 255, 255, 0.18)
+    );
+  }
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 
+    0 15px 60px rgba(0, 0, 0, 0.6),
+    0 5px 15px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.widget-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0 0 1rem;
+  color: rgba(255, 255, 255, 0.95);
+  letter-spacing: 0.02em;
+}
+
+.app-footer {
+  text-align: center;
+  padding: 1.5rem;
+  background: rgba(0, 0, 0, 0.3);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.875rem;
+}
+
+.app-footer p {
+  margin: 0;
+}
+
+/* Focus styles for accessibility */
+*:focus-visible {
+  outline: 2px solid rgba(102, 126, 234, 0.8);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+button:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid rgba(102, 126, 234, 0.9);
+  outline-offset: 2px;
+}
+
+/* Responsive layout */
+@media (max-width: 1400px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+
+  .grid-item.todo {
+    grid-column: span 4;
+    grid-row: span 3;
+  }
+
+  .grid-item.timer {
+    grid-column: span 4;
+    grid-row: span 3;
+  }
+
+  .grid-item.notes {
+    grid-column: span 4;
+    grid-row: span 3;
+  }
+
+  .grid-item.daily-goals {
+    grid-column: span 4;
+    grid-row: span 2;
+  }
+
+  .grid-item.bookmarks {
+    grid-column: span 4;
+    grid-row: span 2;
+  }
+}
+
+@media (max-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .grid-item.todo,
+  .grid-item.timer,
+  .grid-item.notes {
+    grid-column: span 1;
+    grid-row: span 2;
+  }
+
+  .grid-item.daily-goals {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .grid-item.bookmarks {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    padding: 1.5rem 1rem 1rem;
+  }
+
+  .app-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .app-subtitle {
+    font-size: 0.875rem;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .grid-item.todo,
+  .grid-item.timer,
+  .grid-item.notes {
+    grid-column: span 1;
+    min-height: 400px;
+  }
+
+  .grid-item.bookmarks {
+    grid-column: span 1;
+    min-height: 300px;
+  }
+
+  .grid-item.daily-goals {
+    grid-column: span 1;
+    min-height: 350px;
+  }
+
+  .glass-card {
+    padding: 1.25rem;
+  }
+
+  .widget-title {
+    font-size: 1rem;
+  }
+}
